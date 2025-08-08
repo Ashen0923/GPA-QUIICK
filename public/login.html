@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Login - GPA Calculator</title>
+  <link rel="stylesheet" href="login.css" />
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body class="login-page">
+  <div class="login-container">
+    <img src="a.png" alt="Logo" class="logo" />
+    <h1>GPA QUICK</h1>
+    <h2>Faculty of Science</h2>
+    <p>Please sign in with your Google account to access the system.</p>
+
+    <!-- Google Sign-In -->
+    <div id="g_id_onload"
+         data-client_id="385820092118-g36aeje9ifc4ctkf2pm4t8tkh6quoads.apps.googleusercontent.com"
+         data-callback="handleGoogleLogin"
+         data-auto_prompt="false">
+    </div>
+    <div class="g_id_signin"
+         data-type="standard"
+         data-theme="outline"
+         data-size="large">
+    </div>
+  </div>
+
+  <script src="src/js/auth.js"></script>
+</body>
+</html>
