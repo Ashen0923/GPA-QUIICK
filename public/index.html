@@ -4,14 +4,15 @@
   <meta charset="UTF-8" />
   <title>GPA Calculator</title>
   <link rel="stylesheet" href="style.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Segoe+UI&display=swap" rel="stylesheet" />
-  <!-- Add Selectize CSS -->
-  <link href="https://cdn.jsdelivr.net/npm/selectize/dist/css/selectize.default.css" rel="stylesheet" />
+  <link rel="stylesheet" href="hstyle.css">
+  <link rel="stylesheet" href="mobile.css">
 
-  <!-- Add jQuery and Selectize.js -->
+  <link href="https://fonts.googleapis.com/css2?family=Segoe+UI&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/selectize/dist/css/selectize.default.css" rel="stylesheet" />
   <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/selectize/dist/js/standalone/selectize.min.js"></script>
 </head>
+
 <body>
 
 <script>
@@ -20,15 +21,6 @@
     window.location.href = "login.html";
   }
 </script>
-<!--
-<div class="theme-toggle">
-  <label class="switch">
-    <input type="checkbox" id="themeSwitcher" onchange="toggleTheme()" />
-    <span class="slider round"></span>
-  </label>
-  <span class="mode-label" id="themeLabel">☀️ Light Mode</span>
-</div>
--->
 
 <header class="main-header">
   <div class="logo-area">
@@ -45,62 +37,66 @@
   <div id="userProfile" class="user-profile"></div>
 </header>
 
+<!-- ✅ NEW HOME TAB DESIGN -->
 <div id="home" class="tab-content">
-  <h1 class="text-3xl font-semibold mb-4">Welcome to GPA QUICK</h1>
-  
-  <p class="mb-6 text-lg">
-    🎓 This GPA QUICK is designed for students pursuing a <strong>Four-Year Degree Program</strong> in Faculty of Science University of Peradeniya.
-    You can calculate semester-wise GPA, yearly GPA, and get your final weighted GPA (scaled GPA) out of 4.00.
-  </p>
-  
-  <div class="mb-8 p-6 border rounded-lg bg-blue-50 shadow-sm">
-    <h2 class="text-2xl font-bold mb-4 text-blue-700">📝 Manual GPA Calculation</h2>
-    <ol class="list-decimal list-inside space-y-3 text-gray-800">
-      <li>Select the Semester & Year from the tabs.</li>
-      <li>
-        Add Course Codes:
-        <ul class="list-disc ml-6 mt-1 space-y-1">
-          <li>Select your course code from the dropdown list in the GPA Calculator tab.</li>
-          <li>The <strong>last digit</strong> of the course code determines the <strong>credit hours</strong>, filled automatically.</li>
-        </ul>
-      </li>
-      <li>Select Your Grade from the dropdown (e.g., A, B+, etc.).</li>
-      <li>Add more courses using the <em>Add Course</em> button if needed.</li>
-      <li>Click <strong>Calculate GPA</strong> to see your GPA, total credits, and scaled GPA.</li>
-      <li>After all four years are entered, see your final weighted GPA at the bottom.</li>
-    </ol>
-  </div>
-  
-  <div class="p-6 border rounded-lg bg-green-50 shadow-sm">
-    <h2 class="text-2xl font-bold mb-4 text-green-700">📁 CSV Upload</h2>
-    <ol class="list-decimal list-inside space-y-3 text-gray-800">
-      <li>
-        Prepare a CSV file with columns:
+  <section class="p-6 flex justify-center">
+    <div class="bg-white shadow-lg rounded-lg p-8 w-full max-w-5xl flex flex-col items-center justify-center min-h-[600px]">
+
+      <!-- Welcome Heading -->
+      <h1 class="text-4xl font-bold border-4 border-blue-500 px-6 py-3 rounded-lg shadow-lg mb-6 text-center">
+        WELCOME TO GPA QUICK
+      </h1>
+
+      <p class="text-center mb-6 max-w-3xl">
+  🎓 This GPA QUICK is designed for students pursuing a <strong>Four-Year Degree Program</strong> in Faculty of Science University of Peradeniya.
+  You can calculate semester-wise GPA, yearly GPA, and get your final weighted GPA (scaled GPA) out of 4.00.
+      </p>
+
+      <!-- Image -->
+      <div class="mb-6 w-full flex justify-center">
+        <img src="gpa.png" alt="GPA Quick" 
+             class="w-full h-auto max-h-[350px] object-contain rounded-lg shadow-md">
+      </div>
+
+      <!-- Divider -->
+      <hr class="border-gray-300 mb-6 w-full">
+
+      <!-- Instructions Heading -->
+      <h2 class="text-2xl font-semibold mb-4"><b>Instructions</b></h2>
+
+      <!-- Tab Buttons -->
+      <div class="flex justify-center space-x-4 mb-6">
+        <button id="manualBtn" class="px-4 py-2 bg-blue-500 text-white rounded transition">Manual</button>
+        <button id="csvBtn" class="px-4 py-2 bg-green-500 text-white rounded transition">CSV Upload</button>
+      </div>
+
+      <!-- Manual Instructions -->
+      <div id="manualInstructions" class="bg-gray-50 p-6 rounded-lg shadow-md max-w-3xl mx-auto text-left">
+        <p class="mb-2">1. Select your courses from the dropdown menu.</p>
+        <p class="mb-2">2. The credit hours will appear automatically based on the course code.</p>
+        <p class="mb-2">3. Choose your grade for each course.</p>
+        <p class="mb-2">4. Click "Calculate GPA" to see results and scaled results instantly.</p>
+      </div>
+
+      <!-- CSV Upload Instructions -->
+      <div id="csvInstructions" class="bg-gray-50 p-6 rounded-lg shadow-md max-w-3xl mx-auto text-left hidden">
+        <p class="mb-2">1. Prepare your CSV file with columns exactly with: Course Code, Grade.</p>
         <div class="mt-2 mb-2">
-          <img src="c.jpg" alt="CSV Example Format" class="w-full max-w-xs rounded shadow" />
+          <img src="c.jpg" alt="CSV Example Format" class="w-40 h-40 object-contain rounded shadow" />
         </div>
-      </li>
-      <li>
-        Ensure:
-        <ul class="list-disc ml-6 mt-1 space-y-1">
-          <li>Course codes follow the format like <code>CSC1013</code>, <code>MAT1023</code>, etc.</li>
-          <li>Grades use the standard grading format (A, B+, C, etc.).</li>
-        </ul>
-      </li>
-      <li>Upload your CSV in the <strong>CSV Upload</strong> tab.</li>
-      <li>View your calculated GPA with total credits and scaled GPA displayed.</li>
-      <li>If results of some courses are not released yet, You can type <b>Pending</b> as the grade for the relevant course.</li>
-    </ol>
-  </div>
+        <p class="mb-2">2. Click the "Upload CSV" button.</p>
+        <p class="mb-2">3. Review the uploaded data and calculate your GPA.</p>
+        <p class="mb-2">4. If the results are not released for some courses, Keep the grade of the relevant course as <b>Pending</b></p>
+      </div>
+
+    </div>
+  </section>
 </div>
 
 
-
-
+<!-- Other Tabs Remain Same -->
 <div id="calculator" class="tab-content hidden">
   <h2>Manual GPA Calculation</h2>
-  <!-- Table added by JS -->
-  <!-- 🔗 Removed Google Sheets button -->
 </div>
 
 <div id="upload" class="tab-content hidden">
@@ -123,14 +119,13 @@
       <p>Helping students track academic performance with ease and accuracy.</p>
     </div>
     <div class="footer-right">
-      <p>&copy; 2025 <strong>S19 BETA | SOR</strong>. All rights reserved.</p>
+      <p>&copy; 2025 <strong>Dineth Ashen | SOR</strong>. All rights reserved.</p>
       <p>University of Peradeniya | Faculty of Science</p>
     </div>
   </div>
 </footer>
 
-<!-- ❌ Removed Google API scripts -->
-<!-- ✅ Only load your local scripts -->
+<!-- Scripts -->
 <script src="src/js/main.js"></script>
 <script src="src/js/gpa-calculator.js"></script>
 <script src="src/js/csv-parser.js"></script>
@@ -150,9 +145,41 @@
     sessionStorage.removeItem("user");
     window.location.href = "login.html";
   }
+
+  function showTabContent(tab) {
+    document.getElementById('manual').classList.add('hidden');
+    document.getElementById('csv').classList.add('hidden');
+    document.getElementById(tab).classList.remove('hidden');
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.classList.remove('bg-blue-500', 'text-white');
+      btn.classList.add('bg-gray-300', 'text-gray-800');
+    });
+    event.target.classList.add('bg-blue-500', 'text-white');
+    event.target.classList.remove('bg-gray-300', 'text-gray-800');
+  }
 </script>
 
+<script>
+  const manualBtn = document.getElementById('manualBtn');
+  const csvBtn = document.getElementById('csvBtn');
+  const manualInstructions = document.getElementById('manualInstructions');
+  const csvInstructions = document.getElementById('csvInstructions');
 
+  manualBtn.addEventListener('click', () => {
+    manualInstructions.classList.remove('hidden');
+    csvInstructions.classList.add('hidden');
+    manualBtn.classList.add('bg-blue-600');
+    csvBtn.classList.remove('bg-green-600');
+  });
+
+  csvBtn.addEventListener('click', () => {
+    csvInstructions.classList.remove('hidden');
+    manualInstructions.classList.add('hidden');
+    csvBtn.classList.add('bg-green-600');
+    manualBtn.classList.remove('bg-blue-600');
+  });
+</script>
 
 </body>
 </html>

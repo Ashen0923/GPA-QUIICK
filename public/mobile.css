@@ -1,0 +1,90 @@
+/* mobile.css - for screens smaller than 768px */
+@media (max-width: 768px) {
+
+  /* Container adjustments */
+  #home > section > div {
+    padding: 20px !important;
+    width: 90% !important;
+    min-height: auto !important;
+  }
+
+  /* Heading smaller and centered */
+  #home h1 {
+    font-size: 1.8rem !important; /* smaller font */
+    border-width: 3px !important;
+    padding: 10px 15px !important;
+  }
+
+  /* Image: full width and maintain aspect ratio */
+  #home img {
+    width: 100% !important;
+    max-height: none !important;
+    object-fit: contain !important;
+  }
+
+  /* Instructions heading */
+  #home h2 {
+    font-size: 1.3rem !important;
+    margin-bottom: 1rem !important;
+  }
+
+  /* Buttons: bigger tap targets and spacing */
+  #manualBtn, #csvBtn {
+    width: 48% !important;
+    padding: 12px 0 !important;
+    font-size: 1rem !important;
+    margin-bottom: 10px !important;
+  }
+
+  /* Instruction boxes: full width */
+  #manualInstructions, #csvInstructions {
+    max-width: 100% !important;
+    padding: 15px !important;
+    font-size: 0.9rem !important;
+  }
+
+  /* Footer padding smaller */
+  footer.footer .footer-container {
+    padding: 15px !important;
+    font-size: 0.9rem !important;
+  }
+
+  /* === New Styles for Stacked Vertical Tabs === */
+
+  /* Tabs container stacked vertically */
+  .tabs {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important; /* spacing between buttons */
+    padding: 10px !important;
+    background-color: #f8f8f8 !important; /* optional: light background */
+  }
+
+  /* Each tab button full width and aligned */
+  .tabs .tab {
+    width: 100% !important;
+    text-align: center !important;
+    padding: 12px 0 !important;
+    font-size: 1.1rem !important;
+    border-radius: 6px !important;
+    border: 1px solid #ccc !important;
+    background-color: #e0e7ff !important; /* light blue background */
+    cursor: pointer !important;
+    transition: background-color 0.3s ease !important;
+  }
+
+  /* Active tab styling */
+  .tabs .tab.active {
+    background-color: #4f46e5 !important; /* Indigo 600 */
+    color: white !important;
+    border-color: #4338ca !important;
+    font-weight: bold !important;
+  }
+
+  /* Hover/focus effect */
+  .tabs .tab:hover:not(.active),
+  .tabs .tab:focus:not(.active) {
+    background-color: #c7d2fe !important; /* Indigo 200 */
+    outline: none !important;
+  }
+}
